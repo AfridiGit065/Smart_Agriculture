@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trader Dashboard</title>
+<link rel="stylesheet" href="trader.css">
+</head>
+<body>
+
+  
+
+<header class="header">Bangladesh Smart Agriculture – Trader Panel</header>
+
+<div class="dashboard">
+
+<!-- Trader Profile -->
+<div class="card">
+<h3>Trader Profile</h3>
+<p><b>Name:</b> Rahim Traders</p>
+<p><b>License:</b> TL-45879</p>
+<p><b>Market:</b> Manikganj Bazar</p>
+</div>
+
+<!-- Buy at Official Price -->
+<div class="card">
+<h3>Official Purchase</h3>
+
+<select id="crop">
+<option>ধান</option>
+<option>চাল</option>
+<option>আলু</option>
+<option>পেঁয়াজ</option>
+</select>
+
+<input id="qty" type="number" placeholder="Quantity (kg)">
+<p>Govt Price: <b id="price">32 Tk/kg</b></p>
+
+<button onclick="buy()">Buy at Official Price</button>
+</div>
+
+<!-- Complaint -->
+<div class="card">
+<h3>Report Price Issue</h3>
+<textarea id="complaint" placeholder="Explain why price is unfair"></textarea>
+<button onclick="sendComplaint()">Send to Officer</button>
+</div>
+
+<!-- Purchase History -->
+<div class="history">
+<h3>My Purchase History</h3>
+<table>
+<tr><th>Crop</th><th>Qty</th><th>Price</th><th>Date</th></tr>
+<tbody id="history"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const govPrice = {"ধান":32,"চাল":52,"আলু":30,"পেঁয়াজ":65};
+
+function buy(){
+ let crop = document.getElementById("crop").value;
+ let qty = document.getElementById("qty").value;
+ let price = govPrice[crop];
+
+ document.getElemsentById("history").innerHTML +=
+ `<tr><td>${crop}</td><td>${qty}</td><td>${price}</td><td>${new Date().toLocaleDateString()}</td></tr>`;
+
+ alert("Purchase recorded and sent to Agriculture Office");
+}
+
+function sendComplaint(){
+ alert("Complaint sent to Agriculture Officer");
+}
+</script>
+
+</body>
+</html>

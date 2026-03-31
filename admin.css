@@ -1,0 +1,191 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("admin_bg.jpg") center/cover no-repeat fixed;
+  color:#fff;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(90deg,#111,#222);
+  padding:18px 35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.6);
+}
+
+.header a{
+  background:#444;
+  padding:6px 14px;
+  border-radius:6px;
+  text-decoration:none;
+  color:#fff;
+}
+
+/* GRID */
+.dashboard{
+  max-width:1300px;
+  margin:40px auto;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+  border:1px solid rgba(255,255,255,0.15);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card h3{
+  margin-bottom:18px;
+  font-size:17px;
+  text-align:center;
+  letter-spacing:.5px;
+}
+
+/* KPI */
+.kpi{
+  font-size:34px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.red{ color:#ff4d4d; }
+.orange{ color:#ffb347; }
+.green{ color:#4cff88; }
+
+/* BADGES */
+.badge{
+  padding:10px 14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  text-align:center;
+  font-weight:600;
+}
+
+.badge.red{ background:rgba(255,77,77,.2); }
+.badge.orange{ background:rgba(255,179,71,.2); }
+.badge.green{ background:rgba(76,255,136,.2); }
+
+/* BUTTON */
+.card button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.2s;
+}
+
+.card button:hover{
+  background:#000;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .dashboard{
+    grid-template-columns:1fr;
+  }
+}
+/* ================= AVAILABILITY SECTION FIX ================= */
+.availability-section{
+  max-width:1200px;
+  margin:40px auto;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+
+.availability-section h3{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:22px;
+  font-weight:600;
+}
+
+/* TABLE FIX */
+.availability-section table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+
+.availability-section th{
+  background:rgba(255,255,255,0.15);
+  padding:14px;
+  font-weight:600;
+  text-align:center;
+}
+
+.availability-section td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.availability-section tr:hover{
+  background:rgba(255,255,255,0.07);
+}
+
+/* ================= POWER CONTROL BUTTONS ================= */
+.control-panel{
+  max-width:1200px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.control-panel button{
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  font-weight:600;
+  cursor:pointer;
+  font-size:14px;
+  transition:.3s;
+}
+
+.freeze-btn{
+  background:#c62828;
+  color:white;
+}
+.freeze-btn:hover{ background:#8e0000; }
+
+.flag-btn{
+  background:#ff9800;
+  color:black;
+}
+.flag-btn:hover{ background:#e68900; }
+
+.export-btn{
+  background:#2e7d32;
+  color:white;
+}
+.export-btn:hover{ background:#1b5e20; }

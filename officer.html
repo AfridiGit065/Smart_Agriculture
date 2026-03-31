@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Agriculture Officer Control Panel</title>
+<link rel="stylesheet" href="officer.css">
+</head>
+<body>
+
+<header class="header">
+Bangladesh Smart Agriculture – Officer Control Center
+</header>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Officer Profile</h3>
+<p><b>Name:</b> Md. Hasan Ali</p>
+<p><b>Employee ID:</b> AGRI-1023</p>
+<p><b>District:</b> Manikganj</p>
+</div>
+
+<div class="card">
+<h3>Farmer Proposed Prices</h3>
+<table>
+<tr><th>Farmer</th><th>Crop</th><th>Price</th><th>Qty</th><th>Action</th></tr>
+<tr>
+<td>Rahim</td><td>আলু</td><td>28</td><td>500kg</td>
+<td>
+<button onclick="approve('আলু',28)">Approve</button>
+<button onclick="reject()">Reject</button>
+</td>
+</tr>
+<tr>
+<td>Karim</td><td>ধান</td><td>31</td><td>700kg</td>
+<td>
+<button onclick="approve('ধান',31)">Approve</button>
+<button onclick="reject()">Reject</button>
+</td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Trader Purchase History</h3>
+<table>
+<tr><th>Trader</th><th>Crop</th><th>Qty</th><th>Price</th><th>Date</th></tr>
+<tbody id="purchaseList"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>Trader Complaints</h3>
+<p id="complaints">No complaints</p>
+</div>
+
+</div>
+
+<div class="rate-box">
+<h3>Current Official Market Prices</h3>
+<table>
+<tr><th>Crop</th><th>Price (Tk/kg)</th><th>Last Updated</th></tr>
+<tbody id="officialRates"></tbody>
+</table>
+</div>
+
+<script>
+function approve(crop,price){
+  localStorage.setItem("official_"+crop,price);
+  alert(crop+" approved as official price: "+price+" Tk/kg");
+}
+
+function reject(){
+  alert("Farmer price rejected");
+}
+
+const purchases = JSON.parse(localStorage.getItem("trades")) || [
+{ trader:"Rahim Traders", crop:"আলু", qty:300, price:28, date:"10 Jan 2026" },
+{ trader:"Karim Store", crop:"ধান", qty:500, price:31, date:"10 Jan 2026" },
+{ trader:"Rahim Traders", crop:"চাল", qty:200, price:52, date:"10 Jan 2026" }
+];
+
+const table = document.getElementById("purchaseList");
+purchases.forEach(p=>{
+table.innerHTML += `<tr><td>${p.trader}</td><td>${p.crop}</td><td>${p.qty}</td><td>${p.price}</td><td>${p.date}</td></tr>`;
+});
+
+document.getElementById("complaints").innerText =
+localStorage.getItem("complaint") || "No complaints";
+
+const crops=["ধান","চাল","আলু","পেঁয়াজ","ডাল","টমেটো","বেগুন"];
+const rateTable=document.getElementById("officialRates");
+
+crops.forEach(crop=>{
+ let price=localStorage.getItem("official_"+crop) || "Not Set";
+ rateTable.innerHTML+=`<tr><td>${crop}</td><td>${price}</td><td>${new Date().toLocaleDateString()}</td></tr>`;
+});
+</script>
+
+</body>
+</html>

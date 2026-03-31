@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSAMS - Create Account</title>
+<link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-left">
+    <img src="2.jpg" class="logo-img">
+    <div class="logo-text">
+      <div class="bn-text">বাংলাদেশ স্মার্ট এগ্রিকালচার মনিটরিং সিস্টেম</div>
+      <div class="en-text">Bangladesh Smart Agriculture Monitoring System</div>
+    </div>
+  </div>
+</header>
+
+<div class="bg-blur"></div>
+
+<div class="signup-wrapper">
+<form class="signup-box" id="signupForm">
+
+<h2>
+Create Account  
+<span class="bn">নতুন একাউন্ট তৈরি করুন</span>
+</h2>
+
+<input type="text" id="name" placeholder="Full Name / নাম লিখুন" required>
+<input type="text" id="mobile" placeholder="Mobile Number / মোবাইল নাম্বার" required>
+
+<input type="email" id="email" placeholder="Email / ইমেইল">
+<input type="text" id="nid" placeholder="NID Number / জাতীয় পরিচয়পত্র নম্বর" required>
+
+<input type="date" id="dob" class="full-row" required>
+
+<select id="roleSelect" class="full-row" required>
+  <option value="">Select Role / ভূমিকা নির্বাচন করুন</option>
+  <option value="Farmer">Farmer / কৃষক</option>
+  <option value="Trader">Trader / ব্যবসায়ী</option>
+  <option value="Officer">Market Officer / বাজার কর্মকর্তা</option>
+</select>
+
+<input type="text" id="farmerCard" placeholder="Farmer Card No / কৃষক কার্ড নম্বর" class="full-row" style="display:none">
+<input type="text" id="tradeLicense" placeholder="Trade License No / ট্রেড লাইসেন্স নম্বর" class="full-row" style="display:none">
+<input type="text" id="govId" placeholder="Govt Employee ID / সরকারি আইডি" class="full-row" style="display:none">
+
+<select id="division" class="full-row" required>
+  <option value="">Select Division / বিভাগ নির্বাচন করুন</option>
+</select>
+
+<select id="district" class="full-row" required>
+  <option value="">Select District / জেলা নির্বাচন করুন</option>
+</select>
+
+<input type="text" id="market" placeholder="Market Name / বাজারের নাম" class="full-row" required>
+
+<input type="password" id="password" placeholder="Password / পাসওয়ার্ড" required>
+<input type="password" id="confirm" placeholder="Confirm Password / পাসওয়ার্ড নিশ্চিত করুন" required>
+
+<button type="submit" class="signup-btn">Create Account / একাউন্ট খুলুন</button>
+
+<p class="login-text">
+Already have an account? <a href="index.html">Login</a><br>
+ইতিমধ্যে একাউন্ট আছে? <a href="index.html">লগইন করুন</a>
+</p>
+
+</form>
+</div>
+
+<script>
+const data={
+  Chattogram:["Comilla","Feni","Brahmanbaria","Rangamati","Noakhali","Chandpur","Lakshmipur","Chattogram","Cox's Bazar","Khagrachhari","Bandarban"],
+  Rajshahi:["Sirajganj","Pabna","Bogura","Rajshahi","Natore","Joypurhat","Chapainawabganj","Naogaon"],
+  Khulna:["Jashore","Satkhira","Meherpur","Narail","Chuadanga","Kushtia","Magura","Khulna","Bagerhat","Jhenaidah"],
+  Barishal:["Jhalokathi","Patuakhali","Pirojpur","Barishal","Bhola","Barguna"],
+  Sylhet:["Sylhet","Moulvibazar","Habiganj","Sunamganj"],
+  Dhaka:["Narsingdi","Gazipur","Shariatpur","Narayanganj","Tangail","Kishoreganj","Manikganj","Dhaka","Munshiganj","Rajbari","Madaripur","Gopalganj","Faridpur"],
+  Rangpur:["Panchagarh","Dinajpur","Lalmonirhat","Nilphamari","Gaibandha","Thakurgaon","Rangpur","Kurigram"],
+  Mymensingh:["Sherpur","Mymensingh","Jamalpur","Netrokona"]
+};
+
+const division=document.getElementById("division");
+const district=document.getElementById("district");
+for(let d in data){ division.innerHTML+=`<option>${d}</option>`; }
+
+division.addEventListener("change",()=>{
+  district.innerHTML="<option value=''>Select District / জেলা নির্বাচন করুন</option>";
+  data[division.value]?.forEach(x=> district.innerHTML+=`<option>${x}</option>`);
+});
+
+const role=document.getElementById("roleSelect");
+const farmer=document.getElementById("farmerCard");
+const trader=document.getElementById("tradeLicense");
+const officer=document.getElementById("govId");
+
+role.addEventListener("change",()=>{
+  farmer.style.display=trader.style.display=officer.style.display="none";
+  if(role.value==="Farmer") farmer.style.display="block";
+  if(role.value==="Trader") trader.style.display="block";
+  if(role.value==="Officer") officer.style.display="block";
+});
+
+document.getElementById("signupForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const nid=document.getElementById("nid").value;
+  const pass=document.getElementById("password").value;
+  const confirm=document.getElementById("confirm").value;
+
+  if(!(nid.length==10||nid.length==13||nid.length==17)){
+    alert("Invalid NID number / ভুল NID নম্বর");
+    return;
+  }
+
+  if(pass!==confirm){
+    alert("Password does not match / পাসওয়ার্ড মিলেনি");
+    return;
+  }
+
+  alert("Account Created Successfully! / একাউন্ট তৈরি হয়েছে");
+  setTimeout(()=>{ window.location.href="index.html"; },2000);
+});
+</script>
+
+</body>
+</html>

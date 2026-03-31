@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bangladesh National Crop Status</title>
+<link rel="stylesheet" href="national_status.css">
+</head>
+<body>
+
+<h1>Bangladesh National Crop Supply & Demand Status</h1>
+
+<div class="table-box">
+<table id="cropTable"></table>
+</div>
+
+<script>
+const demand={
+ "ধান":300000,"চাল":250000,"গম":80000,"ভুট্টা":90000,"আলু":200000,
+ "পেঁয়াজ":120000,"রসুন":60000,"টমেটো":150000,"বেগুন":140000,
+ "ঢেঁড়স":70000,"লাউ":60000,"কুমড়া":65000,"করলা":50000,
+ "মসুর ডাল":90000,"মুগ ডাল":70000,"ছোলা":60000,"সরিষা":60000,
+ "তিল":50000,"সয়াবিন":80000,"আম":120000,"কলা":110000,
+ "কাঁঠাল":90000,"পেঁপে":60000,"পেয়ারা":70000
+};
+
+const farmer=[
+ {crop:"ধান",qty:320000},{crop:"চাল",qty:260000},{crop:"গম",qty:70000},
+ {crop:"ভুট্টা",qty:95000},{crop:"আলু",qty:220000},{crop:"পেঁয়াজ",qty:90000},
+ {crop:"রসুন",qty:65000},{crop:"টমেটো",qty:140000},{crop:"বেগুন",qty:160000},
+ {crop:"ঢেঁড়স",qty:75000},{crop:"লাউ",qty:65000},{crop:"কুমড়া",qty:60000},
+ {crop:"করলা",qty:52000},{crop:"মসুর ডাল",qty:80000},{crop:"মুগ ডাল",qty:60000},
+ {crop:"ছোলা",qty:50000},{crop:"সরিষা",qty:55000},{crop:"তিল",qty:48000},
+ {crop:"সয়াবিন",qty:90000},{crop:"আম",qty:130000},{crop:"কলা",qty:140000},
+ {crop:"কাঁঠাল",qty:95000},{crop:"পেঁপে",qty:70000},{crop:"পেয়ারা",qty:80000}
+];
+
+const trader=[
+ {crop:"ধান",qty:250000},{crop:"চাল",qty:200000},{crop:"গম",qty:50000},
+ {crop:"ভুট্টা",qty:70000},{crop:"আলু",qty:180000},{crop:"পেঁয়াজ",qty:70000},
+ {crop:"রসুন",qty:50000},{crop:"টমেটো",qty:120000},{crop:"বেগুন",qty:100000},
+ {crop:"ঢেঁড়স",qty:50000},{crop:"লাউ",qty:45000},{crop:"কুমড়া",qty:48000},
+ {crop:"করলা",qty:35000},{crop:"মসুর ডাল",qty:60000},{crop:"মুগ ডাল",qty:45000},
+ {crop:"ছোলা",qty:40000},{crop:"সরিষা",qty:40000},{crop:"তিল",qty:35000},
+ {crop:"সয়াবিন",qty:70000},{crop:"আম",qty:90000},{crop:"কলা",qty:100000},
+ {crop:"কাঁঠাল",qty:70000},{crop:"পেঁপে",qty:50000},{crop:"পেয়ারা",qty:60000}
+];
+
+let html=`<tr>
+<th>Crop</th><th>Farmer Production</th><th>In Market (Trader)</th>
+<th>Govt Demand</th><th>Status</th></tr>`;
+
+for(let crop in demand){
+ let prod=farmer.find(x=>x.crop==crop)?.qty||0;
+ let market=trader.find(x=>x.crop==crop)?.qty||0;
+ let d=demand[crop];
+ let status=(prod>=d && market>=d)?"OK":"SHORTAGE";
+
+ html+=`
+ <tr class="${status}">
+ <td>${crop}</td>
+ <td>${prod}</td>
+ <td>${market}</td>
+ <td>${d}</td>
+ <td>${status}</td>
+ </tr>`;
+}
+
+document.getElementById("cropTable").innerHTML=html;
+</script>
+
+</body>
+</html>

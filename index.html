@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bangladesh Smart Agriculture Monitoring System</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg"></div>
+
+<!-- Header -->
+<header class="top-bar">
+  <div class="top-left">
+    <img src="1.jpg" class="logo-img">
+    <div class="logo-text">
+      <div class="bn">বাংলাদেশ স্মার্ট এগ্রিকালচার মনিটরিং সিস্টেম</div>
+      <div class="en">Bangladesh Smart Agriculture Monitoring System (BSAMS)</div>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <span>Helpline: +880-1316-448433</span>
+    <span class="support">Support: <a href="#">support@gov.bd</a></span>
+    <button onclick="goAdmin()">Admin</button>
+  </div>
+</header>
+
+<!-- Login Box -->
+<div class="login-wrapper">
+<div class="login-box">
+  <h2>System Login</h2>
+  <p>সিস্টেমে প্রবেশ করুন</p>
+
+  <input placeholder="Mobile / Email  |  মোবাইল / ইমেইল">
+  <input type="password" placeholder="Password  |  পাসওয়ার্ড">
+
+  <button onclick="login()">Login / লগইন</button>
+
+  <p class="signup">
+    New user? <a href="signup.html">Create Account</a> <br>
+    নতুন ব্যবহারকারী? <a href="signup.html">একাউন্ট খুলুন</a>
+  </p>
+</div>
+</div>
+
+<script>
+function goAdmin(){
+  let pass = prompt("Admin Password:");
+  if(pass=="admin123"){
+    window.location.href="admin.html";
+  }else{
+    alert("Wrong password");
+  }
+}
+function login(){
+  alert("Login system will connect to database later");
+}
+</script>
+
+</body>
+</html>

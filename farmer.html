@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Dashboard</title>
+<link rel="stylesheet" href="farmer.css">
+</head>
+<body>
+
+<header class="header">
+বাংলাদেশ স্মার্ট এগ্রিকালচার – Farmer Panel  
+<span class="bn">কৃষক ড্যাশবোর্ড</span>
+</header>
+
+<div class="dashboard">
+
+<!-- PROFILE -->
+<div class="card profile">
+<h3>Farmer Profile <span class="bn">(কৃষকের তথ্য)</span></h3>
+<div class="row"><span>Name (নাম)</span><b>Abdul Rahim</b></div>
+<div class="row"><span>Mobile (মোবাইল)</span><b>017XXXXXXXX</b></div>
+<div class="row"><span>District (জেলা)</span><b>Manikganj</b></div>
+<div class="row"><span>DOB (জন্ম তারিখ)</span><b>1995-04-15</b></div>
+<div class="row"><span>NID (জাতীয় পরিচয়পত্র)</span><b>1234567890123</b></div>
+<div class="row"><span>Farmer ID</span><b>FARM-45879</b></div>
+</div>
+
+<!-- OFFICIAL PRICE -->
+<div class="card market">
+<h3>Official Crop Price <span class="bn">(সরকারি দাম)</span></h3>
+
+<select id="cropSelect">
+<option value="">ফসল নির্বাচন করুন</option>
+<option value="ধান">ধান</option>
+<option value="চাল">চাল</option>
+<option value="গম">গম</option>
+<option value="ভুট্টা">ভুট্টা</option>
+<option value="আলু">আলু</option>
+<option value="পেঁয়াজ">পেঁয়াজ</option>
+<option value="রসুন">রসুন</option>
+<option value="আদা">আদা</option>
+<option value="মরিচ">মরিচ</option>
+<option value="টমেটো">টমেটো</option>
+<option value="বেগুন">বেগুন</option>
+<option value="লাউ">লাউ</option>
+<option value="ফুলকপি">ফুলকপি</option>
+<option value="আম">আম</option>
+<option value="কলা">কলা</option>
+</select>
+
+<div class="price">
+<p>অফিসিয়াল দাম</p>
+<h2 id="price">—</h2>
+<span>টাকা / কেজি</span>
+</div>
+</div>
+
+<!-- SELL -->
+<div class="card sell">
+<h3>Sell Your Crop <span class="bn">(ফসল বিক্রি করুন)</span></h3>
+<input placeholder="Crop Name / ফসলের নাম">
+<input placeholder="Quantity (kg) / পরিমাণ">
+<input placeholder="Your Price (Tk/kg) / আপনার দাম">
+<input placeholder="Market / বাজারের নাম">
+<button>Submit for Sale / বিক্রির জন্য পাঠান</button>
+</div>
+
+</div>
+
+<script>
+const cropPrices={
+ "ধান":32,"চাল":52,"গম":40,"ভুট্টা":28,"আলু":30,"পেঁয়াজ":65,
+ "রসুন":110,"আদা":120,"মরিচ":90,"টমেটো":45,"বেগুন":50,
+ "লাউ":25,"ফুলকপি":40,"আম":70,"কলা":25
+};
+
+document.getElementById("cropSelect").addEventListener("change",function(){
+ document.getElementById("price").innerText=cropPrices[this.value]||"—";
+});
+</script>
+
+</body>
+</html>

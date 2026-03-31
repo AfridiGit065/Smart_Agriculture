@@ -1,0 +1,247 @@
+CREATE DATABASE smart_agriculture;
+USE smart_agriculture;
+
+CREATE TABLE roles (
+    role_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL
+);
+INSERT INTO roles (role_name)
+VALUES ('Farmer'), ('Buyer'), ('Admin');
+
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    location VARCHAR(100),
+    role_id INT NOT NULL,
+    FOREIGN KEY (role_id) REFERENCES roles(role_id)
+);
+CREATE TABLE farmers (
+    farmer_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    farm_location VARCHAR(100),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+CREATE TABLE buyers (
+    buyer_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    business_type VARCHAR(100),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+CREATE TABLE admins (
+    admin_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+CREATE TABLE crops (
+    crop_id INT AUTO_INCREMENT PRIMARY KEY,
+    crop_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    season VARCHAR(50)
+);
+
+CREATE TABLE markets (
+    market_id INT AUTO_INCREMENT PRIMARY KEY,
+    market_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100)
+);
+CREATE TABLE price_status (
+    status_id INT AUTO_INCREMENT PRIMARY KEY,
+    status_name VARCHAR(50) UNIQUE NOT NULL
+);
+INSERT INTO price_status (status_name)
+VALUES ('Pending'), ('Approved'), ('Rejected');
+CREATE TABLE prices (
+    price_id INT AUTO_INCREMENT PRIMARY KEY,
+    crop_id INT NOT NULL,
+    market_id INT NOT NULL,
+    farmer_id INT NOT NULL,
+    price_per_unit DECIMAL(10,2) NOT NULL,
+    quantity INT NOT NULL,
+    price_date DATE NOT NULL,
+    status_id INT NOT NULL,
+
+    FOREIGN KEY (crop_id) REFERENCES crops(crop_id),
+    FOREIGN KEY (market_id) REFERENCES markets(market_id),
+    FOREIGN KEY (farmer_id) REFERENCES farmers(farmer_id),
+    FOREIGN KEY (status_id) REFERENCES price_status(status_id)
+);
+
+select * from farmers;
+INSERT INTO crops (crop_name, category, season) VALUES
+('ধান','শস্য','আমন'),
+('চাল','শস্য','সারা বছর'),
+('গম','শস্য','রবি'),
+('ভুট্টা','শস্য','রবি'),
+('আলু','সবজি','শীত'),
+('পেঁয়াজ','সবজি','শীত'),
+('রসুন','সবজি','শীত'),
+('আদা','মসলা','সারা বছর'),
+('মরিচ','মসলা','সারা বছর'),
+('টমেটো','সবজি','শীত'),
+('বেগুন','সবজি','সারা বছর'),
+('লাউ','সবজি','সারা বছর'),
+('ফুলকপি','সবজি','শীত'),
+('আম','ফল','গ্রীষ্ম'),
+('কলা','ফল','সারা বছর');
+
+INSERT INTO markets (market_name, location) VALUES
+('Official Market','Bangladesh'),
+('Manikganj Bazar','Manikganj'),
+('Dhaka Karwan Bazar','Dhaka'),
+('Bogura Bazar','Bogura');
+
+ALTER TABLE prices
+MODIFY farmer_id INT NULL;
+
+ALTER TABLE prices
+MODIFY quantity INT NULL;
+
+
+INSERT INTO prices (
+  crop_id,
+  market_id,
+  farmer_id,
+  price_per_unit,
+  quantity,
+  price_date,
+  status_id
+)
+VALUES (
+  1,         
+  1,          
+  NULL,       
+  32.00,
+  NULL,
+  CURDATE(),
+  2           
+);
+
+INSERT INTO prices VALUES
+(NULL, 2, 1, NULL, 52.00, NULL, CURDATE(), 2);
+
+INSERT INTO prices VALUES
+(NULL, 3, 1, NULL, 40.00, NULL, CURDATE(), 2);
+
+INSERT INTO prices VALUES
+(NULL, 5, 1, NULL, 30.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (6, 1, NULL, 40.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (7, 1, NULL, 70.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (8, 1, NULL, 90.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (9, 1, NULL, 70.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (10, 1, NULL, 45.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (11, 1, NULL, 50.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (12, 1, NULL, 25.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (13, 1, NULL, 40.00, NULL, CURDATE(), 2);
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (14, 1, NULL, 70.00, NULL, CURDATE(), 2);
+
+
+INSERT INTO prices (crop_id, market_id, farmer_id, price_per_unit, quantity, price_date, status_id)
+VALUES (15, 1, NULL, 25.00, NULL, CURDATE(), 2);
+
+select * from crops;
+
+ALTER DATABASE smart_agriculture
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+ALTER TABLE crops CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER TABLE prices CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER TABLE markets CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+INSERT INTO users (name, email, password, phone, location, role_id)
+VALUES (
+  'System Admin',
+  'admin@gov.bd',
+  '$2y$10$abcdefghijklmnopqrstuv1234567890abcdefghijklmnopqrstuv',
+  '01700000000',
+  'Dhaka',
+  3
+);
+UPDATE users
+SET password = 'admin123'
+WHERE email = 'admin@gov.bd';
+
+SELECT email, password FROM users WHERE email='admin@gov.bd';
+
+INSERT INTO prices (
+  crop_id,
+  market_id,
+  farmer_id,
+  price_per_unit,
+  quantity,
+  price_date,
+  status_id
+)
+VALUES (
+  5,
+  2,
+  1,
+  30.00,
+  800,
+  CURDATE(),
+  2
+);
+
+INSERT INTO prices VALUES
+(NULL, 1, 2, 1, 32.00, 1200, CURDATE(), 2);
+
+CREATE TABLE crop_demand (
+    demand_id INT AUTO_INCREMENT PRIMARY KEY,
+    crop_id INT NOT NULL,
+    demand_quantity INT NOT NULL,
+    FOREIGN KEY (crop_id) REFERENCES crops(crop_id)
+);
+INSERT INTO crop_demand (crop_id, demand_quantity) VALUES
+(1,300000),(2,250000),(3,80000),(4,90000),(5,200000),
+(6,120000),(7,60000),(8,150000),(9,140000),(10,70000),
+(11,60000),(12,65000),(13,50000),(14,90000),(15,70000);
+
+UPDATE roles
+SET role_name = 'Trader'
+WHERE role_name = 'Buyer';
+RENAME TABLE buyers TO traders;
+
+ALTER TABLE traders
+ADD market_id INT NOT NULL DEFAULT 1;
+
+ALTER TABLE traders
+ADD CONSTRAINT fk_trader_market
+FOREIGN KEY (market_id) REFERENCES markets(market_id);
+ALTER TABLE admins
+ADD admin_type ENUM('SYSTEM','OFFICER') NOT NULL DEFAULT 'OFFICER';
+
+SELECT * FROM admins;
+INSERT INTO admins (user_id, admin_type)
+VALUES (1, 'SYSTEM');
+INSERT INTO admins (user_id, admin_type)
+VALUES (2, 'OFFICER');
+

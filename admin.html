@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="header">
+Bangladesh Smart Agriculture – Admin Panel
+</header>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>System Overview</h3>
+<p>Total Farmers: <b>1,240</b></p>
+<p>Total Traders: <b>420</b></p>
+<p>Market Officers: <b>68</b></p>
+<p>Active Markets: <b>312</b></p>
+</div>
+
+<div class="card">
+<h3>Pending Approvals</h3>
+<p>Officer Accounts – 4</p>
+<p>Trader Licenses – 7</p>
+<p>Farmer Cards – 12</p>
+<button>Review Requests</button>
+</div>
+
+<div class="card">
+<h3>System Control</h3>
+<button>Lock Fake Accounts</button>
+<button>Update Crop List</button>
+<button>Backup Database</button>
+</div>
+
+<div class="card">
+<h3>National Crop Status</h3>
+<p>View overall Bangladesh food availability and shortages</p>
+<button onclick="goNational()">Open Dashboard</button>
+</div>
+
+</div>
+
+<div class="availability-section">
+<h3>Farmer Crop Availability</h3>
+<table>
+<tr><th>Crop</th><th>Total Quantity (kg)</th><th>District</th><th>Last Updated</th></tr>
+<tr><td>ধান</td><td>1200</td><td>Manikganj</td><td>10 Jan</td></tr>
+<tr><td>আলু</td><td>800</td><td>Bogura</td><td>10 Jan</td></tr>
+<tr><td>পেঁয়াজ</td><td>500</td><td>Faridpur</td><td>10 Jan</td></tr>
+</table>
+</div>
+
+<div class="availability-section">
+<h3>Trader Crop Availability</h3>
+<table>
+<tr><th>Crop</th><th>Quantity Bought (kg)</th><th>District</th><th>Last Updated</th></tr>
+<tr><td>আলু</td><td>300</td><td>Manikganj</td><td>10 Jan</td></tr>
+<tr><td>ধান</td><td>500</td><td>Bogura</td><td>10 Jan</td></tr>
+<tr><td>চাল</td><td>200</td><td>Cumilla</td><td>10 Jan</td></tr>
+</table>
+</div>
+
+<script>
+function goNational(){
+  window.location.href="national_status.html";
+}
+</script>
+
+</body>
+</html>
